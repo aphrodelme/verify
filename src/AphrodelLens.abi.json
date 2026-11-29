@@ -1,0 +1,562 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [
+      {
+        "name": "module_",
+        "type": "address",
+        "internalType": "contract AphrodelPolicyModule"
+      },
+      {
+        "name": "attestor_",
+        "type": "address",
+        "internalType": "contract AphrodelAttestor"
+      },
+      {
+        "name": "safe7579Adapter_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "safeProxyCodehashes",
+        "type": "bytes32[]",
+        "internalType": "bytes32[]"
+      },
+      {
+        "name": "safeSingletons",
+        "type": "address[]",
+        "internalType": "address[]"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "attestor",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract AphrodelAttestor"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "checkByAgent",
+    "inputs": [
+      {
+        "name": "agentId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "v",
+        "type": "tuple",
+        "internalType": "struct AphrodelLens.CheckView",
+        "components": [
+          {
+            "name": "signer",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "account",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "agentId",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "sessionEpoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "sessionCreatedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "owner",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "bound",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "installed",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "status",
+            "type": "uint8",
+            "internalType": "enum AphrodelLens.EffectiveStatus"
+          },
+          {
+            "name": "accountKind",
+            "type": "uint8",
+            "internalType": "enum AphrodelLens.AccountKind"
+          },
+          {
+            "name": "signerIsAccountOwner",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "otherAccountModules",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "signerHasCode",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "policyHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "caps",
+            "type": "tuple[]",
+            "internalType": "struct AphrodelLens.TokenView[]",
+            "components": [
+              {
+                "name": "token",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "perTx",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "perDay",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "floatMax",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "spentToday",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          },
+          {
+            "name": "targets",
+            "type": "tuple[]",
+            "internalType": "struct AphrodelPolicyModule.Target[]",
+            "components": [
+              {
+                "name": "target",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "policyValidUntil",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "increaseDelay",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "pendingHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "pendingReadyAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "validFor",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "verified",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "paidAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "attestation",
+            "type": "tuple",
+            "internalType": "struct AphrodelAttestor.Attestation",
+            "components": [
+              {
+                "name": "observedAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "expiresAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "endpointsLive",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "registrationValid",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "domainVerified",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "registrationHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "attester",
+                "type": "address",
+                "internalType": "address"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "checkBySigner",
+    "inputs": [
+      {
+        "name": "signer",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "v",
+        "type": "tuple",
+        "internalType": "struct AphrodelLens.CheckView",
+        "components": [
+          {
+            "name": "signer",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "account",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "agentId",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "sessionEpoch",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "sessionCreatedAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "owner",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "bound",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "installed",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "status",
+            "type": "uint8",
+            "internalType": "enum AphrodelLens.EffectiveStatus"
+          },
+          {
+            "name": "accountKind",
+            "type": "uint8",
+            "internalType": "enum AphrodelLens.AccountKind"
+          },
+          {
+            "name": "signerIsAccountOwner",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "otherAccountModules",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "signerHasCode",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "policyHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "caps",
+            "type": "tuple[]",
+            "internalType": "struct AphrodelLens.TokenView[]",
+            "components": [
+              {
+                "name": "token",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "perTx",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "perDay",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "floatMax",
+                "type": "uint128",
+                "internalType": "uint128"
+              },
+              {
+                "name": "spentToday",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          },
+          {
+            "name": "targets",
+            "type": "tuple[]",
+            "internalType": "struct AphrodelPolicyModule.Target[]",
+            "components": [
+              {
+                "name": "target",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "selector",
+                "type": "bytes4",
+                "internalType": "bytes4"
+              }
+            ]
+          },
+          {
+            "name": "policyValidUntil",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "increaseDelay",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "pendingHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          },
+          {
+            "name": "pendingReadyAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "validFor",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "verified",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "paidAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "attestation",
+            "type": "tuple",
+            "internalType": "struct AphrodelAttestor.Attestation",
+            "components": [
+              {
+                "name": "observedAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "expiresAt",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "endpointsLive",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "registrationValid",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "domainVerified",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "registrationHash",
+                "type": "bytes32",
+                "internalType": "bytes32"
+              },
+              {
+                "name": "attester",
+                "type": "address",
+                "internalType": "address"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "identityRegistry",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IIdentityRegistry"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "isKnownSafeProxyCodehash",
+    "inputs": [
+      {
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "isKnownSafeSingleton",
+    "inputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "module",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract AphrodelPolicyModule"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "safe7579Adapter",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  }
+]

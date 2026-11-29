@@ -1,0 +1,12 @@
+{
+  "name": "aphrodel-verify",
+  "version": "1.0.0",
+  "description": "Checks Aphrodel's live Robinhood Chain deployment and API against each other, from your own machine.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "verify": "tsx src/verify.ts", "typecheck": "tsc --noEmit" },
+  "dependencies": { "viem": "^2.21.0" },
+  "devDependencies": { "tsx": "^4.19.0", "typescript": "^5.9.3", "@types/node": "^22.0.0" },
+  "repository": { "type": "git", "url": "https://github.com/Aphrodelme/verify" },
+  "homepage": "https://aphrodel.me"
+}
