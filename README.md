@@ -15,11 +15,14 @@ What it checks:
    code at its published address.
 2. **Wiring.** The policy module points at the attestor, the identity registry, Permit2, the Safe7579 adapter and both
    EntryPoints; the attestor at the treasury and USDG; each payment address factory at its implementation, the treasury
-   and USDG; the data registry at its factory.
+   and USDG; the data registry at its factory; the Achievement Board and its Reward Pool at each other; the agent
+   verifier at the attestor and the identity registry; the template market at USDG and the treasury.
 3. **Parameters.** The verification fee (5 USDG), the merchant fee (0.2%), the data provider fee (1%), open provider
-   listing, and the module's limits (1 hour minimum increase delay, 8 tokens, 32 targets).
+   listing, the template market's fee (20%) and price range (1 to 1,000 USDG), and the module's limits (1 hour minimum
+   increase delay, 8 tokens, 32 targets).
 4. **The API agrees with the chain.** Prices in USDG on `eip155:4663`, the facilitator fees, a merchant payment address
-   against the factory, the provider list against the registry, and a payer reading against `AphrodelLens`.
+   against the factory, the provider list against the registry, a payer reading against `AphrodelLens`, and the rewards
+   and template addresses the API serves.
 5. **Links.** aphrodel.me and the explorer answer.
 
 ```

@@ -72,6 +72,10 @@ check("merchant factory: implementation", same(await read<Address>(C.MerchantSpl
 check("merchant factory: treasury and USDG", same(await read<Address>(C.MerchantSplitterFactory, "treasury() view returns (address)"), C.AphrodelTreasury) && same(await read<Address>(C.MerchantSplitterFactory, "usdg() view returns (address)"), X.USDG));
 check("data factory: treasury and USDG", same(await read<Address>(C.DataProviderSplitterFactory, "treasury() view returns (address)"), C.AphrodelTreasury) && same(await read<Address>(C.DataProviderSplitterFactory, "usdg() view returns (address)"), X.USDG));
 check("data registry: provider factory", same(await read<Address>(C.DataProviderRegistry, "providerFactory() view returns (address)"), C.DataProviderSplitterFactory));
+check("rewards: the board and the pool point at each other", same(await read<Address>(C.AphAchievements, "pool() view returns (address)"), C.RewardPool) && same(await read<Address>(C.RewardPool, "achievements() view returns (address)"), C.AphAchievements));
+check("rewards: the pool's token label is AphUnset", same(await read<Address>(C.RewardPool, "aph() view returns (address)"), C.AphUnset));
+check("verifier: attestor and identity registry", same(await read<Address>(C.VerifiedAgentVerifier, "attestor() view returns (address)"), C.AphrodelAttestor) && same(await read<Address>(C.VerifiedAgentVerifier, "identityRegistry() view returns (address)"), X.ERC8004IdentityRegistry));
+check("templates: USDG and treasury", same(await read<Address>(C.TemplateMarketUsdg, "usdg() view returns (address)"), X.USDG) && same(await read<Address>(C.TemplateMarketUsdg, "treasury() view returns (address)"), C.AphrodelTreasury));
 
 // 3. published parameters
 const p = deployment.parameters;
@@ -83,6 +87,10 @@ const dFee = Number(await read<number>(C.DataProviderSplitterFactory, "FEE_BPS()
 check("data provider fee", dFee === p.dataProviderFeeBps, `${dFee / 100}%`);
 const minStake = await read<bigint>(C.DataProviderRegistry, "minStakeUsd() view returns (uint256)");
 check("data provider listing is open", minStake.toString() === p.dataProviderMinStakeUsd, `minimum stake ${minStake}`);
+const tFee = Number(await read<number>(C.TemplateMarketUsdg, "feeBps() view returns (uint16)"));
+check("template market fee", tFee === p.templateFeeBps, `${tFee / 100}% to the treasury, the rest to the creator`);
+const [tMin, tMax] = [await read<bigint>(C.TemplateMarketUsdg, "minPriceUsd() view returns (uint256)"), await read<bigint>(C.TemplateMarketUsdg, "maxPriceUsd() view returns (uint256)")];
+check("template prices", tMin.toString() === p.templatePriceMinUsdg && tMax.toString() === p.templatePriceMaxUsdg, `${Number(tMin) / 1e6} to ${Number(tMax) / 1e6} USDG`);
 for (const [k, v] of Object.entries({ MIN_INCREASE_DELAY: 3600n, MAX_TOKENS: 8n, MAX_TARGETS: 32n })) {
   const got = BigInt(await read<bigint | number>(C.AphrodelPolicyModule, `${k}() view returns (uint256)`));
   check(`module: ${k} = ${v}`, got === v);
@@ -108,6 +116,8 @@ check("API lists every provider the registry holds", providers.providers.length 
 const signerView = await api<{ bound: boolean }>(`/v1/signers/${probe}`);
 const lensView = (await client.readContract({ address: C.AphrodelLens, abi: lensAbi, functionName: "checkBySigner", args: [probe] })) as { bound: boolean; account: Address };
 check("API payer reading matches the lens", lensView.bound === signerView.bound && same(lensView.account, (signerView as unknown as { account: Address }).account));
+const community = await api<{ addresses: { pool: Address; achievements: Address; templates: Address }; templatePayment: string }>("/v1/community/config");
+check("API rewards and templates match the chain", same(community.addresses.pool, C.RewardPool) && same(community.addresses.achievements, C.AphAchievements) && same(community.addresses.templates, C.TemplateMarketUsdg) && community.templatePayment === "usdg");
 
 if (process.env.APHRODEL_API_KEY) {
   const sample = process.argv.find((a) => /^0x[0-9a-fA-F]{40}$/.test(a)) ?? probe;
