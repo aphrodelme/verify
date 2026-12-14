@@ -34,6 +34,20 @@ ok    API merchant payment address matches the factory  (0x68C57372cAE65E1155dD5
 46 passed, 0 failed
 ```
 
+## Check a payer
+
+A merchant holding a signed check, or only a paying address, can check it without cloning anything:
+
+```bash
+npx github:Aphrodelme/verify ./check.json     # a signed check saved from /v1/check (or - for stdin)
+npx github:Aphrodelme/verify 0xPAYING_ADDRESS  # the payer's reading from AphrodelLens, free
+```
+
+A signed check passes when its EIP-712 signature recovers to a check signer `AphrodelAttestor` lists, under the domain
+"Aphrodel Check" on chain 4663 (the domain written in the file is never used), and it is still valid. A paying address
+passes when it is an active agent signer that does not own its account and has a USDG cap. Add `--json` for machine
+output and `--rpc <url>` for your own RPC. The exit code is 0 for a pass, 1 for a fail and 2 for input it cannot read.
+
 ## More
 
 - `npm run verify -- --source ../contracts` also rebuilds every deployed contract from a checkout of
