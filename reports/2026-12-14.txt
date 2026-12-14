@@ -1,0 +1,63 @@
+Aphrodel deployment check, 2026-12-14 04:35 UTC
+
+Aphrodel on Robinhood Chain, read from https://rpc.mainnet.chain.robinhood.com
+
+ok    the RPC is Robinhood Chain (4663)
+ok    AphrodelPolicyModule has code at 0x3F496403EDa144Bc6506cbf95c763F2cc6FE577A  (15615 bytes)
+ok    AphrodelAttestor has code at 0x96Fa1422B5f03cA038b71a4320A8F821F00aF97d  (5039 bytes)
+ok    AphrodelLens has code at 0xe76aEC51f2e5f8a9919D7B2Bd11FdB2Aba71F752  (8051 bytes)
+ok    AphrodelTreasury has code at 0x809A953a20332375661b0FD9AfDEb2DE200a899e  (6497 bytes)
+ok    MerchantSplitterFactory has code at 0x1b695dAf73e2102F491E4F00E5E4D77230Cfaf3d  (1278 bytes)
+ok    MerchantSplitter has code at 0xE07750cba905EA3426C317107fD2Fd03233746C7  (2419 bytes)
+ok    X402Permit2Proxy has code at 0x13e8808574dEd21359F9587fFf5E0Aa0376E5Ce6  (1185 bytes)
+ok    DataProviderRegistry has code at 0x79169053E1126882e40cebe79EAF39520A50fC99  (3096 bytes)
+ok    DataProviderSplitterFactory has code at 0xc2610c4BEDc910BB4724E7fB907b805f14b3d669  (1278 bytes)
+ok    AphUnset has code at 0x1608B5C6510E07daEC9602A05f79C3fFa924523d  (564 bytes)
+ok    RewardPool has code at 0x183c3688ef988Eb3d189eEb6206D0713600Fb9C5  (7878 bytes)
+ok    AphAchievements has code at 0x67Cf2a78F714dDe5ec7184A71770883bd4F68A1c  (6491 bytes)
+ok    VerifiedAgentVerifier has code at 0x4F8324571128977f089E75be0b262BB394C25867  (854 bytes)
+ok    TemplateMarketUsdg has code at 0xD1Dc4d984a0A2E81E8FdF7C2420f00594615eea8  (2874 bytes)
+ok    USDG has code at 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168  (170 bytes)
+ok    ERC8004IdentityRegistry has code at 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432  (130 bytes)
+ok    Permit2 has code at 0x000000000022D473030F116dDEE9F6B43aC78BA3  (9152 bytes)
+ok    Safe7579Adapter has code at 0x7579EE8307284F293B1927136486880611F20002  (20014 bytes)
+ok    module: attestor
+ok    module: ERC-8004 identity registry
+ok    module: Permit2
+ok    module: Safe7579 adapter
+ok    module: EntryPoint v0.7 and v0.8
+ok    attestor: treasury
+ok    attestor: fee token is USDG
+ok    attestor: identity registry
+ok    treasury: USDG
+ok    treasury: attestor
+ok    merchant factory: implementation
+ok    merchant factory: treasury and USDG
+ok    data factory: treasury and USDG
+ok    data registry: provider factory
+ok    rewards: the board and the pool point at each other
+ok    rewards: the pool's token label is AphUnset
+ok    verifier: attestor and identity registry
+ok    templates: USDG and treasury
+ok    verification fee  (5 USDG)
+ok    merchant fee  (0.2%)
+ok    data provider fee  (1%)
+ok    data provider listing is open  (minimum stake 0)
+ok    template market fee  (20% to the treasury, the rest to the creator)
+ok    template prices  (1 to 1000 USDG)
+ok    module: MIN_INCREASE_DELAY = 3600
+ok    module: MAX_TOKENS = 8
+ok    module: MAX_TARGETS = 32
+ok    API is up on chain 4663
+ok    API prices in USDG on eip155:4663
+ok    API merchant fee matches the factory
+ok    API data provider fee matches the factory
+ok    API merchant payment address matches the factory  (0x68C57372cAE65E1155dD53D1233E356a55067774)
+ok    API data registry matches  (0 listed)
+ok    API lists every provider the registry holds  (0 on chain)
+ok    API payer reading matches the lens
+ok    API rewards and templates match the chain
+ok    site answers  (https://aphrodel.me 200)
+ok    explorer answers  (https://robinhoodchain.blockscout.com/address/0x3F496403EDa144Bc6506cbf95c763F2cc6FE577A 200)
+
+57 passed, 0 failed
