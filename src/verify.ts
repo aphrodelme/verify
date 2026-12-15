@@ -52,7 +52,7 @@ console.log(`Aphrodel on Robinhood Chain, read from ${RPC}\n`);
 
 // 1. chain and code
 check("the RPC is Robinhood Chain (4663)", (await client.getChainId()) === 4663);
-for (const [name, address] of Object.entries({ ...C, USDG: X.USDG, ERC8004IdentityRegistry: X.ERC8004IdentityRegistry, Permit2: X.Permit2, Safe7579Adapter: X.Safe7579Adapter })) {
+for (const [name, address] of Object.entries({ ...C, USDG: X.USDG, ERC8004IdentityRegistry: X.ERC8004IdentityRegistry, ERC8004ReputationRegistry: X.ERC8004ReputationRegistry, Permit2: X.Permit2, Safe7579Adapter: X.Safe7579Adapter })) {
   const code = await client.getCode({ address: address as Address });
   check(`${name} has code at ${address}`, Boolean(code && code.length > 2), code ? `${(code.length - 2) / 2} bytes` : "none");
 }
@@ -75,6 +75,9 @@ check("data registry: provider factory", same(await read<Address>(C.DataProvider
 check("rewards: the board and the pool point at each other", same(await read<Address>(C.AphAchievements, "pool() view returns (address)"), C.RewardPool) && same(await read<Address>(C.RewardPool, "achievements() view returns (address)"), C.AphAchievements));
 check("rewards: the pool's token label is AphUnset", same(await read<Address>(C.RewardPool, "aph() view returns (address)"), C.AphUnset));
 check("verifier: attestor and identity registry", same(await read<Address>(C.VerifiedAgentVerifier, "attestor() view returns (address)"), C.AphrodelAttestor) && same(await read<Address>(C.VerifiedAgentVerifier, "identityRegistry() view returns (address)"), X.ERC8004IdentityRegistry));
+check("job escrow: USDG, identity registry and treasury", same(await read<Address>(C.AphrodelJobEscrow, "usdg() view returns (address)"), X.USDG) && same(await read<Address>(C.AphrodelJobEscrow, "identity() view returns (address)"), X.ERC8004IdentityRegistry) && same(await read<Address>(C.AphrodelJobEscrow, "treasury() view returns (address)"), C.AphrodelTreasury));
+check("tabs: USDG, identity registry and treasury", same(await read<Address>(C.AphrodelTabs, "token() view returns (address)"), X.USDG) && same(await read<Address>(C.AphrodelTabs, "identity() view returns (address)"), X.ERC8004IdentityRegistry) && same(await read<Address>(C.AphrodelTabs, "treasury() view returns (address)"), C.AphrodelTreasury));
+check("reputation registry: same identity registry", same(await read<Address>(X.ERC8004ReputationRegistry as Address, "getIdentityRegistry() view returns (address)"), X.ERC8004IdentityRegistry));
 check("templates: USDG and treasury", same(await read<Address>(C.TemplateMarketUsdg, "usdg() view returns (address)"), X.USDG) && same(await read<Address>(C.TemplateMarketUsdg, "treasury() view returns (address)"), C.AphrodelTreasury));
 
 // 3. published parameters
@@ -91,6 +94,13 @@ const tFee = Number(await read<number>(C.TemplateMarketUsdg, "feeBps() view retu
 check("template market fee", tFee === p.templateFeeBps, `${tFee / 100}% to the treasury, the rest to the creator`);
 const [tMin, tMax] = [await read<bigint>(C.TemplateMarketUsdg, "minPriceUsd() view returns (uint256)"), await read<bigint>(C.TemplateMarketUsdg, "maxPriceUsd() view returns (uint256)")];
 check("template prices", tMin.toString() === p.templatePriceMinUsdg && tMax.toString() === p.templatePriceMaxUsdg, `${Number(tMin) / 1e6} to ${Number(tMax) / 1e6} USDG`);
+const jFee = Number(await read<bigint>(C.AphrodelJobEscrow, "FEE_BPS() view returns (uint256)"));
+check("job escrow fee", jFee === p.jobFeeBps, `${jFee / 100}% of the agent's payout`);
+const jWin = Number(await read<bigint>(C.AphrodelJobEscrow, "ARBITER_WINDOW() view returns (uint256)"));
+check("job escrow arbiter window", jWin === p.jobArbiterWindowDays * 86_400, `${jWin / 86_400} days`);
+const tbFee = Number(await read<bigint>(C.AphrodelTabs, "FEE_BPS() view returns (uint256)"));
+const tbPen = Number(await read<bigint>(C.AphrodelTabs, "PENALTY_BPS() view returns (uint256)"));
+check("tabs fee and late penalty", tbFee === p.tabsFeeBps && tbPen === p.tabsPenaltyBps, `${tbFee / 100}% fee, ${tbPen / 100}% penalty`);
 for (const [k, v] of Object.entries({ MIN_INCREASE_DELAY: 3600n, MAX_TOKENS: 8n, MAX_TARGETS: 32n })) {
   const got = BigInt(await read<bigint | number>(C.AphrodelPolicyModule, `${k}() view returns (uint256)`));
   check(`module: ${k} = ${v}`, got === v);
@@ -118,6 +128,13 @@ const lensView = (await client.readContract({ address: C.AphrodelLens, abi: lens
 check("API payer reading matches the lens", lensView.bound === signerView.bound && same(lensView.account, (signerView as unknown as { account: Address }).account));
 const community = await api<{ addresses: { pool: Address; achievements: Address; templates: Address }; templatePayment: string }>("/v1/community/config");
 check("API rewards and templates match the chain", same(community.addresses.pool, C.RewardPool) && same(community.addresses.achievements, C.AphAchievements) && same(community.addresses.templates, C.TemplateMarketUsdg) && community.templatePayment === "usdg");
+
+const jobsCfg = await api<{ escrow: Address; chainId: number }>("/v1/jobs/config");
+check("API job escrow matches", same(jobsCfg.escrow, C.AphrodelJobEscrow) && jobsCfg.chainId === 4663);
+const tabsCfg = await api<{ tabs: Address; usdg: Address }>("/v1/tabs/config");
+check("API tabs contract matches", same(tabsCfg.tabs, C.AphrodelTabs) && same(tabsCfg.usdg, X.USDG));
+const reviews = await api<{ registry: Address; paidClients: Address[] }>("/v1/agents/26692/reviews");
+check("API paid reviews read the ERC-8004 reputation registry", same(reviews.registry, X.ERC8004ReputationRegistry), `${reviews.paidClients.length} paying clients of agent 26692`);
 
 if (process.env.APHRODEL_API_KEY) {
   const sample = process.argv.find((a) => /^0x[0-9a-fA-F]{40}$/.test(a)) ?? probe;
