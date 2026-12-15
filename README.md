@@ -17,14 +17,15 @@ What it checks:
    EntryPoints; the attestor at the treasury and USDG; each payment address factory at its implementation, the treasury
    and USDG; the data registry at its factory; the Achievement Board and its Reward Pool at each other; the agent
    verifier at the attestor and the identity registry; the template market at USDG and the treasury; the job escrow and
-   the tabs contract at USDG, the identity registry and the treasury; the reputation registry at the same identity registry.
+   the tabs contract at USDG, the identity registry and the treasury; the reputation registry at the same identity registry; the quantum-safe co-signer at Aphrodel's SLH-DSA verifier and
+   quantum canary, and the canary quiet.
 3. **Parameters.** The verification fee (5 USDG), the merchant fee (0.2%), the data provider fee (1%), open provider
    listing, the template market's fee (20%) and price range (1 to 1,000 USDG), the job escrow's fee (0.2%) and arbiter
    window (14 days), the tabs fee (0.2%) and late penalty (1%), and the module's limits (1 hour minimum increase delay,
    8 tokens, 32 targets).
 4. **The API agrees with the chain.** Prices in USDG on `eip155:4663`, the facilitator fees, a merchant payment address
    against the factory, the provider list against the registry, a payer reading against `AphrodelLens`, and the rewards
-   and template addresses, the job escrow and tabs contracts, and the reputation registry the API serves.
+   and template addresses, the job escrow and tabs contracts, the reputation registry and the quantum-safe contracts the API serves.
 5. **Links.** aphrodel.me and the explorer answer.
 
 ```
@@ -33,7 +34,7 @@ ok    module: attestor
 ok    verification fee  (5 USDG)
 ok    API merchant payment address matches the factory  (0x68C57372cAE65E1155dD53D1233E356a55067774)
 ...
-69 passed, 0 failed
+75 passed, 0 failed
 ```
 
 ## Check a payer

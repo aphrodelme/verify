@@ -58,6 +58,7 @@ for (const [name, address] of Object.entries({ ...C, USDG: X.USDG, ERC8004Identi
 }
 
 // 2. wiring
+const p0 = deployment.parameters;
 check("module: attestor", same(await read<Address>(C.AphrodelPolicyModule, "attestor() view returns (address)"), C.AphrodelAttestor));
 check("module: ERC-8004 identity registry", same(await read<Address>(C.AphrodelPolicyModule, "identityRegistry() view returns (address)"), X.ERC8004IdentityRegistry));
 check("module: Permit2", same(await read<Address>(C.AphrodelPolicyModule, "permit2() view returns (address)"), X.Permit2));
@@ -77,6 +78,8 @@ check("rewards: the pool's token label is AphUnset", same(await read<Address>(C.
 check("verifier: attestor and identity registry", same(await read<Address>(C.VerifiedAgentVerifier, "attestor() view returns (address)"), C.AphrodelAttestor) && same(await read<Address>(C.VerifiedAgentVerifier, "identityRegistry() view returns (address)"), X.ERC8004IdentityRegistry));
 check("job escrow: USDG, identity registry and treasury", same(await read<Address>(C.AphrodelJobEscrow, "usdg() view returns (address)"), X.USDG) && same(await read<Address>(C.AphrodelJobEscrow, "identity() view returns (address)"), X.ERC8004IdentityRegistry) && same(await read<Address>(C.AphrodelJobEscrow, "treasury() view returns (address)"), C.AphrodelTreasury));
 check("tabs: USDG, identity registry and treasury", same(await read<Address>(C.AphrodelTabs, "token() view returns (address)"), X.USDG) && same(await read<Address>(C.AphrodelTabs, "identity() view returns (address)"), X.ERC8004IdentityRegistry) && same(await read<Address>(C.AphrodelTabs, "treasury() view returns (address)"), C.AphrodelTreasury));
+check("PQ co-signer: Aphrodel's verifier and canary", same(await read<Address>(C.AphrodelPqCosigner, "verifier() view returns (address)"), C.AphrodelSlhDsaVerifier) && same(await read<Address>(C.AphrodelPqCosigner, "canary() view returns (address)"), C.AphrodelQuantumCanary));
+check("quantum canary: quiet, watching its keyless address", !(await read<boolean>(C.AphrodelQuantumCanary, "tripped() view returns (bool)")) && same(await read<Address>(C.AphrodelQuantumCanary, "canary() view returns (address)"), p0.pqCanaryKeylessAddress));
 check("reputation registry: same identity registry", same(await read<Address>(X.ERC8004ReputationRegistry as Address, "getIdentityRegistry() view returns (address)"), X.ERC8004IdentityRegistry));
 check("templates: USDG and treasury", same(await read<Address>(C.TemplateMarketUsdg, "usdg() view returns (address)"), X.USDG) && same(await read<Address>(C.TemplateMarketUsdg, "treasury() view returns (address)"), C.AphrodelTreasury));
 
@@ -133,6 +136,8 @@ const jobsCfg = await api<{ escrow: Address; chainId: number }>("/v1/jobs/config
 check("API job escrow matches", same(jobsCfg.escrow, C.AphrodelJobEscrow) && jobsCfg.chainId === 4663);
 const tabsCfg = await api<{ tabs: Address; usdg: Address }>("/v1/tabs/config");
 check("API tabs contract matches", same(tabsCfg.tabs, C.AphrodelTabs) && same(tabsCfg.usdg, X.USDG));
+const pqCfg = await api<{ cosigner: Address; verifier: Address; canary: Address }>("/v1/pq/config");
+check("API quantum-safe approvals match", same(pqCfg.cosigner, C.AphrodelPqCosigner) && same(pqCfg.verifier, C.AphrodelSlhDsaVerifier) && same(pqCfg.canary, C.AphrodelQuantumCanary));
 const reviews = await api<{ registry: Address; paidClients: Address[] }>("/v1/agents/26692/reviews");
 check("API paid reviews read the ERC-8004 reputation registry", same(reviews.registry, X.ERC8004ReputationRegistry), `${reviews.paidClients.length} paying clients of agent 26692`);
 
